@@ -1,559 +1,260 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Marmitas Fit SP - Oficial</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
     <style>
-
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
-
         body { font-family: 'Inter', sans-serif; background-color: #050a05; color: white; scroll-behavior: smooth; overflow-x: hidden; }
-
         .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 28px; }
-
         .text-fit-green { color: #81c784; }
-
         .bg-fit-green { background-color: #4CAF50; }
-
         .item-selected { border-color: #4CAF50 !important; background: rgba(76, 175, 80, 0.15) !important; box-shadow: 0 0 25px rgba(76, 175, 80, 0.2); }
-
         .bg-gradient { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 10% 20%, #0d1a0d 0%, #050a05 100%); }
-
         .nav-link { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; transition: all 0.3s; padding: 8px 16px; border-radius: 12px; }
-
         .card-fit { border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s ease; }
-
         .card-fit:hover { border-color: #4CAF50; transform: translateY(-5px); }
-
         .glow-text { text-shadow: 0 0 15px rgba(129, 199, 132, 0.6); }
-
         .insta-btn { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
         @keyframes jungleGlow { 0%, 100% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.1), inset 0 0 20px rgba(76, 175, 80, 0.05); } 50% { box-shadow: 0 0 60px rgba(76, 175, 80, 0.3), inset 0 0 40px rgba(76, 175, 80, 0.2); } }
-
         .selva-card { background: linear-gradient(135deg, rgba(13, 26, 13, 0.8) 0%, rgba(5, 10, 5, 0.9) 100%); animation: jungleGlow 4s infinite ease-in-out; position: relative; overflow: hidden; }
-
         #payment-modal { display: none; }
 
+        @media (max-width: 768px) {
+            .nav-link { font-size: 8px; padding: 4px 8px; }
+            h2 { font-size: 2.5rem !important; }
+            .selva-card { padding: 40px 20px !important; border-radius: 30px !important; }
+            main { padding-top: 100px !important; }
+            .pb-40 { padding-bottom: 160px !important; }
+        }
     </style>
-
 </head>
-
 <body class="pb-40">
-
-
 
     <div class="bg-gradient"></div>
 
-
-
-    <nav class="fixed top-0 w-full h-20 glass flex items-center justify-between px-6 z-[120] rounded-none border-b border-white/5">
-
+    <nav class="fixed top-0 w-full h-20 glass flex items-center justify-between px-4 md:px-6 z-[120] rounded-none border-b border-white/5">
         <div class="hidden lg:flex gap-3 items-center">
-
             <a href="#combos" class="nav-link text-white">Combos</a>
-
             <a href="#lowcarb" class="nav-link text-blue-400">Low Carb</a>
-
             <a href="#vegetariano" class="nav-link text-emerald-300">Veggie</a>
-
             <a href="#selva" class="nav-link text-yellow-500">Selva 🌿</a>
-
         </div>
-
         <div class="absolute left-1/2 -translate-x-1/2 text-center cursor-pointer">
-
-            <a href="#" class="text-2xl md:text-3xl font-black text-fit-green italic uppercase tracking-tighter glow-text block">
-
+            <a href="#" class="text-xl md:text-3xl font-black text-fit-green italic uppercase tracking-tighter glow-text block">
                 MARMITAS <span class="text-white">FIT SP</span>
-
             </a>
-
         </div>
-
-        <div class="hidden lg:flex gap-4 items-center">
-
-            <a href="#sobre" class="nav-link">História</a>
-
-            <a href="#franquia" class="nav-link">Franquia</a>
-
+        <div class="flex gap-4 items-center z-10">
             <button onclick="abrirResumoCarrinho()" class="glass px-4 py-2 text-[10px] font-black uppercase">🛒 <span id="cart-count">0</span></button>
-
         </div>
-
     </nav>
 
-
-
-    <main class="max-w-7xl mx-auto px-6 pt-32">
-
-        <section id="sobre" class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-            <div class="space-y-8">
-
-                <h2 class="text-6xl font-black uppercase italic leading-none tracking-tighter">Performance <br><span class="text-fit-green">e Nutrição.</span></h2>
-
-                <p class="text-gray-400 text-sm">Operação São Paulo & Lisboa. Referência em ultracongelamento premium.</p>
-
+    <main class="max-w-7xl mx-auto px-4 md:px-6 pt-32">
+        <section id="sobre" class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center">
+            <div class="space-y-8 text-center lg:text-left">
+                <h2 class="text-5xl md:text-6xl font-black uppercase italic leading-none tracking-tighter">Performance <br><span class="text-fit-green">e Nutrição.</span></h2>
+                <p class="text-gray-400 text-sm font-bold">Operação São Paulo & Lisboa. Referência em ultracongelamento premium.</p>
             </div>
-
-            <div class="glass p-10 border-white/10 text-center italic text-gray-300">"Sua dieta é o seu combustível de elite."</div>
-
+            <div class="glass p-8 md:p-10 border-white/10 text-center italic text-gray-300">"Sua dieta é o seu combustível de elite."</div>
         </section>
 
-
-
-        <section id="selva" class="mb-32">
-
-            <div class="selva-card p-20 rounded-[60px] border border-fit-green/40 text-center">
-
-                <h2 class="text-6xl md:text-8xl font-black uppercase italic text-white glow-text tracking-tighter">DIETA DA <span class="text-fit-green">SELVA</span></h2>
-
-                <p class="text-yellow-500 font-black uppercase text-xs mt-4 tracking-[0.4em] italic animate-pulse">Lançamento Exclusivo</p>
-
-                <div class="mt-8 flex justify-center gap-3">
-
-                    <div class="h-[1px] w-24 bg-gradient-to-r from-transparent to-fit-green/50"></div>
-
-                    <div class="h-2 w-2 bg-fit-green rounded-full shadow-[0_0_15px_#4CAF50]"></div>
-
-                    <div class="h-[1px] w-24 bg-gradient-to-l from-transparent to-fit-green/50"></div>
-
-                </div>
-
+        <section id="selva" class="mb-20 md:mb-32">
+            <div class="selva-card p-10 md:p-20 rounded-[40px] md:rounded-[60px] border border-fit-green/40 text-center">
+                <h2 class="text-4xl md:text-8xl font-black uppercase italic text-white glow-text tracking-tighter">DIETA DA <span class="text-fit-green">SELVA</span></h2>
+                <p class="text-yellow-500 font-black uppercase text-[10px] md:text-xs mt-4 tracking-[0.4em] italic animate-pulse">Lançamento Exclusivo</p>
             </div>
-
         </section>
 
-
-
-        <section id="combos" class="mb-32">
-
-            <h2 class="text-4xl font-black uppercase italic mb-12">Combos <span class="text-fit-green">15 Fit</span></h2>
-
+        <section id="combos" class="mb-20 md:mb-32">
+            <h2 class="text-3xl md:text-4xl font-black uppercase italic mb-12">Combos <span class="text-fit-green">15 Fit</span></h2>
             <div id="combos-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
         </section>
 
-
-
-        <section id="lowcarb" class="mb-32">
-
-            <h2 class="text-4xl font-black uppercase italic mb-12 text-blue-400">Elite Low Carb</h2>
-
-            <div id="lowcarb-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        </section>
-
-
-
-        <section id="vegetariano" class="mb-32">
-
-            <h2 class="text-4xl font-black uppercase italic mb-12 text-emerald-300">Green Veggie</h2>
-
+        <section id="vegetariano" class="mb-20 md:mb-32">
+            <h2 class="text-3xl md:text-4xl font-black uppercase italic mb-12 text-emerald-300">Green Veggie</h2>
             <div id="veg-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
         </section>
 
+        <section id="lowcarb" class="mb-20 md:mb-32">
+            <h2 class="text-3xl md:text-4xl font-black uppercase italic mb-12 text-blue-400">Elite Low Carb</h2>
+            <div id="lowcarb-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
 
-
-        <section id="personalizar" class="mb-32">
-
-            <div class="glass p-10 border-2 border-fit-green/30">
-
-                <h2 class="text-3xl font-black mb-10 uppercase italic text-center">Monte seu <span class="text-fit-green">Kit Customizado</span></h2>
-
+        <section id="personalizar" class="mb-20 md:mb-32">
+            <div class="glass p-6 md:p-10 border-2 border-fit-green/30">
+                <h2 class="text-2xl md:text-3xl font-black mb-10 uppercase italic text-center">Monte seu <span class="text-fit-green">Kit Customizado</span></h2>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
                     <div class="lg:col-span-2 space-y-10">
-
                         <div>
-
                             <p class="text-[10px] font-black uppercase text-fit-green mb-4">Quantidade</p>
-
-                            <div class="grid grid-cols-4 gap-3">
-
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                                 <button onclick="setQty(10)" class="qty-btn glass p-4 text-xs font-black italic">10 UN</button>
-
                                 <button onclick="setQty(15)" class="qty-btn glass p-4 text-xs font-black italic">15 UN</button>
-
                                 <button onclick="setQty(20)" class="qty-btn glass p-4 text-xs font-black italic">20 UN</button>
-
                                 <button onclick="setQty(30)" class="qty-btn glass p-4 text-xs font-black italic">30 UN</button>
-
                             </div>
-
                         </div>
-
                         <div>
-
                             <p class="text-[10px] font-black uppercase text-fit-green mb-4">Peso Unitário</p>
-
-                            <div class="grid grid-cols-4 gap-3">
-
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                                 <button onclick="setWeight(150, 19)" class="weight-btn glass p-4 text-xs font-black italic">150G</button>
-
                                 <button onclick="setWeight(200, 22)" class="weight-btn glass p-4 text-xs font-black italic">200G</button>
-
                                 <button onclick="setWeight(300, 25)" class="weight-btn glass p-4 text-xs font-black italic">300G</button>
-
                                 <button onclick="setWeight(500, 32)" class="weight-btn glass p-4 text-xs font-black italic">500G</button>
-
                             </div>
-
                         </div>
-
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-                            <div><p class="text-[10px] font-black uppercase mb-4 opacity-50">Opções Carbos</p><div id="carbo-list" class="grid grid-cols-1 gap-2"></div></div>
-
-                            <div><p class="text-[10px] font-black uppercase mb-4 opacity-50">Opções Proteínas</p><div id="protein-list" class="grid grid-cols-1 gap-2"></div></div>
-
+                            <div><p class="text-[10px] font-black uppercase mb-4 opacity-50">Opções Carbos</p><div id="carbo-list" class="grid grid-cols-2 md:grid-cols-1 gap-2"></div></div>
+                            <div><p class="text-[10px] font-black uppercase mb-4 opacity-50">Opções Proteínas</p><div id="protein-list" class="grid grid-cols-2 md:grid-cols-1 gap-2"></div></div>
                         </div>
-
                     </div>
-
                     <div class="lg:col-span-1 bg-white/5 p-8 rounded-3xl text-center h-fit border border-white/10">
-
-                        <div class="text-5xl font-black text-fit-green mb-8" id="total-builder">R$ 0</div>
-
+                        <div class="text-4xl md:text-5xl font-black text-fit-green mb-8" id="total-builder">R$ 0</div>
                         <button onclick="addPersonalizadaAoCarrinho()" class="w-full bg-fit-green py-5 rounded-2xl font-black uppercase text-xs">Adicionar ao Carrinho</button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
-
-        <section id="franquia" class="mb-32">
-
-            <div class="glass p-12 border border-white/10 max-w-4xl mx-auto">
-
-                <div class="text-center mb-10">
-
-                    <h2 class="text-4xl font-black uppercase italic text-fit-green">Seja um Franqueado</h2>
-
-                </div>
-
-                <form action="https://formspree.io/f/olivertavares1996@gmail.com" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                    <input type="text" name="nome" placeholder="NOME COMPLETO" required class="bg-white/5 p-5 rounded-2xl border border-white/10 text-xs font-black uppercase text-white outline-none">
-
-                    <input type="email" name="email" placeholder="E-MAIL" required class="bg-white/5 p-5 rounded-2xl border border-white/10 text-xs font-black uppercase text-white outline-none">
-
-                    <input type="text" name="cidade" placeholder="CIDADE/ESTADO" required class="bg-white/5 p-5 rounded-2xl border border-white/10 text-xs font-black uppercase text-white outline-none">
-
-                    <input type="text" name="telefone" placeholder="TELEFONE" required class="bg-white/5 p-5 rounded-2xl border border-white/10 text-xs font-black uppercase text-white outline-none">
-
-                    <textarea name="mensagem" placeholder="SUA MENSAGEM" required class="md:col-span-2 bg-white/5 p-5 rounded-2xl border border-white/10 text-xs font-black uppercase text-white h-32 outline-none"></textarea>
-
-                    <button type="submit" class="md:col-span-2 bg-white text-black py-6 rounded-2xl font-black text-xs uppercase hover:bg-fit-green hover:text-white transition-all">Enviar Solicitação por E-mail</button>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
-
-        <footer class="mb-32 pt-20 border-t border-white/5 flex flex-col items-center gap-10">
-
-            <a href="https://www.instagram.com/marmiitasfitsp/" target="_blank" class="flex items-center gap-4 glass px-8 py-4 hover:scale-105 transition-all">
-
-                <i class="fa-brands fa-instagram text-4xl insta-btn"></i>
-
-                <span class="text-2xl font-black italic tracking-tighter uppercase">@marmiitasfitsp</span>
-
+        <footer class="mb-32 pt-20 flex flex-col items-center gap-10">
+            <a href="https://www.instagram.com/marmiitasfitsp/" target="_blank" class="flex items-center gap-4 glass px-8 py-4">
+                <i class="fa-brands fa-instagram text-3xl insta-btn"></i>
+                <span class="text-xl font-black italic uppercase tracking-tighter">@marmiitasfitsp</span>
             </a>
-
-            <div class="text-center">
-
-                <p class="text-[10px] font-black uppercase opacity-40 tracking-[0.4em] mb-2 italic">Marmitas Fit SP • Oficial</p>
-
-                <p class="text-[9px] font-bold text-gray-500">© 2026 TODOS OS DIREITOS RESERVADOS.</p>
-
-            </div>
-
+            <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">© 2026 Marmitas Fit SP</p>
         </footer>
-
     </main>
 
-
-
-    <div class="fixed bottom-0 w-full h-28 glass flex items-center justify-between px-10 z-[110] border-t border-white/10 bg-black/95">
-
-        <div><span class="text-[9px] block opacity-40 font-black uppercase">Valor do Pedido</span><span id="cart-total" class="text-4xl font-black text-fit-green tracking-tighter">R$ 0</span></div>
-
-        <button onclick="abrirResumoCarrinho()" class="bg-fit-green text-white font-black px-12 py-5 rounded-full uppercase text-xs">Finalizar Pedido</button>
-
+    <div class="fixed bottom-0 w-full glass flex items-center justify-between px-6 md:px-10 z-[110] border-t border-white/10 bg-black/95 py-6">
+        <div><span class="text-[9px] block opacity-40 font-black uppercase">Total</span><span id="cart-total" class="text-2xl md:text-4xl font-black text-fit-green tracking-tighter">R$ 0</span></div>
+        <button onclick="abrirResumoCarrinho()" class="bg-fit-green text-white font-black px-8 py-4 rounded-full uppercase text-[10px]">Finalizar Pedido</button>
     </div>
-
-
 
     <div id="payment-modal" class="fixed inset-0 z-[200] bg-black/90 flex items-center justify-center p-4">
-
-        <div class="glass w-full max-w-xl p-8 border border-white/10 max-h-[90vh] overflow-y-auto">
-
+        <div class="glass w-full max-w-xl p-8 border border-white/10">
             <div class="flex justify-between items-center mb-8">
-
-                <h2 class="text-2xl font-black uppercase italic">Finalizar <span class="text-fit-green">Pedido</span></h2>
-
-                <button onclick="document.getElementById('payment-modal').style.display='none'" class="text-gray-500 hover:text-white font-bold">FECHAR</button>
-
+                <h2 class="text-xl font-black uppercase italic">Finalizar <span class="text-fit-green">Pedido</span></h2>
+                <button onclick="document.getElementById('payment-modal').style.display='none'" class="text-gray-500 font-bold">X</button>
             </div>
-
-            <div class="space-y-6">
-
-                <div>
-
-                    <p class="text-[10px] font-black uppercase text-fit-green mb-2">Seu Nome Completo</p>
-
-                    <input type="text" id="p-nome" placeholder="DIGITE SEU NOME" class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs font-bold uppercase text-white outline-none focus:border-fit-green">
-
-                </div>
-
-                <div>
-
-                    <p class="text-[10px] font-black uppercase text-fit-green mb-2">Endereço de Entrega</p>
-
-                    <input type="text" id="p-endereco" placeholder="RUA, NÚMERO, BAIRRO E CIDADE" class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs font-bold uppercase text-white outline-none focus:border-fit-green">
-
-                </div>
-
-                <div>
-
-                    <p class="text-[10px] font-black uppercase text-fit-green mb-2">Observações (Itens e Recomendações)</p>
-
-                    <textarea id="p-obs" placeholder="DESCREVA AQUI O QUE DESEJA NO SEU PEDIDO..." class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs font-bold uppercase text-white h-32 outline-none focus:border-fit-green"></textarea>
-
-                </div>
-
-                <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex justify-between items-center">
-
-                    <span class="text-xs font-black uppercase opacity-60">Total:</span>
-
-                    <span id="modal-total-display" class="text-2xl font-black text-fit-green tracking-tighter">R$ 0</span>
-
-                </div>
-
-                <button onclick="enviarPedidoFinal()" class="w-full bg-fit-green text-white py-6 rounded-2xl font-black uppercase text-xs">Enviar Pedido via WhatsApp</button>
-
+            <div class="space-y-4">
+                <input type="text" id="p-nome" placeholder="NOME" class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs text-white uppercase outline-none">
+                <input type="text" id="p-endereco" placeholder="ENDEREÇO" class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs text-white uppercase outline-none">
+                <textarea id="p-obs" placeholder="OBSERVAÇÕES" class="w-full bg-white/5 p-4 rounded-xl border border-white/10 text-xs text-white uppercase outline-none h-24"></textarea>
+                <div class="flex justify-between font-black text-xl py-4"><span class="opacity-40">TOTAL:</span><span id="modal-total-display" class="text-fit-green">R$ 0</span></div>
+                <button onclick="enviarPedidoFinal()" class="w-full bg-fit-green text-white py-5 rounded-2xl font-black uppercase text-xs">Pedir no WhatsApp</button>
             </div>
-
         </div>
-
     </div>
 
-
-
     <script>
-
         const combos15 = [
-
-            {n:'Fit 1', q:'10 Marmitas', g:'150g', p:197, d:'Calórico Light'},
-
-            {n:'Fit 2', q:'10 Marmitas', g:'300g', p:239, d:'Equilíbrio Padrão'},
-
-            {n:'Fit 3', q:'20 Marmitas', g:'150g', p:367, d:'Mensal Light'},
-
-            {n:'Fit 4', q:'20 Marmitas', g:'300g', p:447, d:'Mensal Padrão'},
-
-            {n:'Fit 5', q:'14 Marmitas', g:'300g', p:319, d:'Semana Padrão'},
-
-            {n:'Fit 6', q:'14 Marmitas', g:'150g', p:257, d:'Semana Light'},
-
-            {n:'Fit 7', q:'10 Marmitas', g:'300g', p:329, d:'Mista Salmão Premium'},
-
-            {n:'Fit 8', q:'10 Marmitas', g:'150g', p:287, d:'Mista Salmão Light'},
-
-            {n:'Fit 9', q:'10 Marmitas', g:'300g', p:227, d:'Veganas Variadas'},
-
-            {n:'Fit 10', q:'15 Marmitas', g:'300g', p:349, d:'Sortidas Premium'},
-
-            {n:'Fit 11', q:'10 Marmitas', g:'500g', p:317, d:'Hipertrofia'},
-
-            {n:'Fit 12', q:'14 Marmitas', g:'500g', p:427, d:'Semana Massa'},
-
-            {n:'Fit 13', q:'20 Marmitas', g:'500g', p:597, d:'Mensal Massa'},
-
-            {n:'Fit 14', q:'10 Marmitas', g:'500g', p:489, d:'Salmão Master'},
-
-            {n:'Fit 15', q:'20 Marmitas', g:'400g', p:549, d:'Combo Intermediário'}
-
+            {n:'Fit 1', q:'10 Marmitas', g:'150g', p:197},
+            {n:'Fit 2', q:'10 Marmitas', g:'300g', p:239},
+            {n:'Fit 3', q:'20 Marmitas', g:'150g', p:367},
+            {n:'Fit 4', q:'20 Marmitas', g:'300g', p:447},
+            {n:'Fit 5', q:'14 Marmitas', g:'300g', p:319},
+            {n:'Fit 6', q:'14 Marmitas', g:'150g', p:257},
+            {n:'Fit 7', q:'10 Marmitas', g:'300g', p:329},
+            {n:'Fit 8', q:'10 Marmitas', g:'150g', p:287},
+            {n:'Fit 9', q:'10 Marmitas', g:'300g', p:227},
+            {n:'Fit 10', q:'15 Marmitas', g:'300g', p:349},
+            {n:'Fit 11', q:'10 Marmitas', g:'500g', p:317},
+            {n:'Fit 12', q:'14 Marmitas', g:'500g', p:427},
+            {n:'Fit 13', q:'20 Marmitas', g:'500g', p:597},
+            {n:'Fit 14', q:'10 Marmitas', g:'500g', p:489},
+            {n:'Fit 15', q:'20 Marmitas', g:'400g', p:549}
         ];
 
+        // NOVA SEÇÃO VEGANA COM VARIAÇÕES
+        const veggie = [
+            {n:'Vegano 1', q:'10 Marmitas', g:'150g', p:197},
+            {n:'Vegano 2', q:'10 Marmitas', g:'200g', p:217},
+            {n:'Vegano 3', q:'10 Marmitas', g:'300g', p:237},
+            {n:'Vegano 4', q:'14 Marmitas', g:'150g', p:267},
+            {n:'Vegano 5', q:'14 Marmitas', g:'200g', p:287},
+            {n:'Vegano 6', q:'14 Marmitas', g:'300g', p:317},
+            {n:'Vegano 7', q:'20 Marmitas', g:'150g', p:367},
+            {n:'Vegano 8', q:'20 Marmitas', g:'200g', p:397},
+            {n:'Vegano 9', q:'20 Marmitas', g:'300g', p:447}
+        ];
 
-
-        const lowcarb = Array.from({length: 10}, (_, i) => ({ n:`Keto Power ${i+1}`, q:'10 Un', g:'250g', p:247 + (i*8), d:'Proteína e vegetais selecionados' }));
-
-        const veggie = Array.from({length: 10}, (_, i) => ({ n:`Vegano Fit ${i+1}`, q:'10 Un', g:'300g', p:217 + (i*6), d:'Gastronomia 100% vegetal' }));
-
-
+        const lowcarb = Array.from({length: 10}, (_, i) => ({ n:`Keto Power ${i+1}`, q:'10 Un', g:'250g', p:247 + (i*8) }));
 
         const carbos = ['Arroz Integral', 'Arroz Branco', 'Feijão', 'Macarrão Integral', 'Mandioca', 'Batata Doce', 'Abóbora', 'Salada de Legumes', 'Creme de Milho', 'Purê de Mandioquinha', 'Purê de Batata', 'Purê de Batata Doces'];
-
         const proteinas = ['Frango Desfiado', 'Strogonof de Frango', 'Filé Grelhado', 'Ambugue de Frango', 'Frango Assado', 'Patinho Moído', 'Patinho em Cubos', 'Strogonof de Carne', 'Carne de Panela', 'Carne em Cubo', 'Hamburgue', 'Tilápia Assada', 'Cação ao Molho', 'Salmão Assado'];
 
-
-
         let cart = [];
-
         let kitBuilder = { qty: 0, weight: 0, basePrice: 0, sCarbos: [], sProteins: [] };
 
-
-
         function init() {
-
             render('combos-container', combos15);
-
             render('lowcarb-container', lowcarb);
-
             render('veg-container', veggie);
-
             document.getElementById('carbo-list').innerHTML = carbos.map(c => `<button onclick="toggleInsumo('${c}', 'c')" id="b-c-${c}" class="glass p-3 text-[9px] font-black uppercase border-white/5 text-left">${c}</button>`).join('');
-
             document.getElementById('protein-list').innerHTML = proteinas.map(p => `<button onclick="toggleInsumo('${p}', 'p')" id="b-p-${p}" class="glass p-3 text-[9px] font-black uppercase border-white/5 text-left">${p}</button>`).join('');
-
         }
-
-
-
-        function setQty(q) { kitBuilder.qty = q; document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('item-selected')); event.currentTarget.classList.add('item-selected'); updateBuilderTotal(); }
-
-        function setWeight(w, p) { kitBuilder.weight = w; kitBuilder.basePrice = p; document.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('item-selected')); event.currentTarget.classList.add('item-selected'); updateBuilderTotal(); }
-
-        function toggleInsumo(item, type) {
-
-            const list = type === 'c' ? kitBuilder.sCarbos : kitBuilder.sProteins;
-
-            const idx = list.indexOf(item);
-
-            if(idx > -1) list.splice(idx, 1); else list.push(item);
-
-            document.getElementById(`b-${type}-${item}`).classList.toggle('item-selected');
-
-            updateBuilderTotal();
-
-        }
-
-
-
-        function updateBuilderTotal() {
-
-            if(!kitBuilder.qty || !kitBuilder.basePrice) return 0;
-
-            const total = kitBuilder.basePrice * kitBuilder.qty;
-
-            document.getElementById('total-builder').innerText = `R$ ${total}`;
-
-            return total;
-
-        }
-
-
 
         function render(id, list) {
-
             document.getElementById(id).innerHTML = list.map(i => `
-
                 <div class="glass p-8 flex flex-col justify-between card-fit">
-
-                    <div><h3 class="text-xl font-black uppercase italic">${i.n}</h3>
-
-                    <div class="mb-4 text-fit-green text-xs font-bold">${i.q} • ${i.g}</div>
-
-                    <p class="text-gray-500 text-[9px] font-bold uppercase mb-8">${i.d}</p></div>
-
-                    <div class="flex justify-between items-center"><span class="text-2xl font-black italic">R$ ${i.p}</span><button onclick="addToCart('${i.n}', ${i.p})" class="bg-white text-black px-6 py-3 rounded-xl font-black text-[9px] uppercase">Comprar</button></div>
-
+                    <div>
+                        <h3 class="text-xl font-black uppercase italic">${i.n}</h3>
+                        <div class="mb-8 text-fit-green text-xs font-bold">${i.q} • ${i.g}</div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black italic">R$ ${i.p}</span>
+                        <button onclick="addToCart('${i.n}', ${i.p})" class="bg-white text-black px-6 py-3 rounded-xl font-black text-[9px] uppercase">Comprar</button>
+                    </div>
                 </div>
-
             `).join('');
-
         }
 
-
-
+        function setQty(q) { kitBuilder.qty = q; document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('item-selected')); event.currentTarget.classList.add('item-selected'); updateBuilderTotal(); }
+        function setWeight(w, p) { kitBuilder.weight = w; kitBuilder.basePrice = p; document.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('item-selected')); event.currentTarget.classList.add('item-selected'); updateBuilderTotal(); }
+        function toggleInsumo(item, type) {
+            const list = type === 'c' ? kitBuilder.sCarbos : kitBuilder.sProteins;
+            const idx = list.indexOf(item);
+            if(idx > -1) list.splice(idx, 1); else list.push(item);
+            document.getElementById(`b-${type}-${item}`).classList.toggle('item-selected');
+            updateBuilderTotal();
+        }
+        function updateBuilderTotal() {
+            if(!kitBuilder.qty || !kitBuilder.basePrice) return 0;
+            const total = kitBuilder.basePrice * kitBuilder.qty;
+            document.getElementById('total-builder').innerText = `R$ ${total}`;
+            return total;
+        }
         function addToCart(n, p) { cart.push({n, p}); document.getElementById('cart-total').innerText = `R$ ${cart.reduce((a,b)=>a+b.p,0)}`; document.getElementById('cart-count').innerText = cart.length; }
-
-
-
         function addPersonalizadaAoCarrinho() {
-
             const t = updateBuilderTotal();
-
             if(t) {
-
                 const detalhes = `Kit (${kitBuilder.qty}un) | Carbos: ${kitBuilder.sCarbos.join(', ')} | Prot: ${kitBuilder.sProteins.join(', ')}`;
-
                 cart.push({n: 'Combo Personalizado', p: t, obs: detalhes});
-
                 document.getElementById('cart-total').innerText = `R$ ${cart.reduce((a,b)=>a+b.p,0)}`;
-
                 document.getElementById('cart-count').innerText = cart.length;
-
                 alert('Adicionado!');
-
             } else { alert('Selecione Quantidade e Peso!'); }
-
         }
-
-
-
         function abrirResumoCarrinho() {
-
             if(cart.length === 0) return alert('Carrinho vazio!');
-
             document.getElementById('modal-total-display').innerText = document.getElementById('cart-total').innerText;
-
             document.getElementById('payment-modal').style.display = 'flex';
-
         }
-
-
-
         function enviarPedidoFinal() {
-
             const nome = document.getElementById('p-nome').value;
-
             const endereco = document.getElementById('p-endereco').value;
-
             const obs = document.getElementById('p-obs').value;
-
-            if(!nome || !endereco) return alert('Preencha seu nome e endereço!');
-
+            if(!nome || !endereco) return alert('Preencha nome e endereço!');
             let msg = `*NOVO PEDIDO - MARMITAS FIT SP*%0A%0A*CLIENTE:* ${nome}%0A*ITENS:*%0A`;
-
             cart.forEach(i => msg += `- ${i.n} (R$ ${i.p})${i.obs ? ' ['+i.obs+']' : ''}%0A`);
-
             msg += `%0A*TOTAL:* ${document.getElementById('modal-total-display').innerText}%0A*ENDEREÇO:* ${endereco}%0A*OBS:* ${obs || 'Nenhuma'}`;
-
             window.open(`https://wa.me/5511950907857?text=${msg}`);
-
         }
-
-
-
         init();
-
     </script>
-
 </body>
-
 </html>
